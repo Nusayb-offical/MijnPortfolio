@@ -1,22 +1,26 @@
-/* A single fixed exposure stays visible in the gutters as the content moves. */
-body {
-  background: #090a15;
-  isolation: isolate;
+/* This stylesheet is loaded by the four interior pages only. */
+body { background: #08070c; isolation: isolate; }
+main { min-height: 100svh; }
+.space-scene {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse at 45% 54%, #271633 0%, #120d1c 34%, #08070c 68%, #040406 100%);
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: #090a15;
-  background-image:
-    linear-gradient(90deg, rgba(7, 7, 19, .58), rgba(11, 10, 29, .14) 63%, rgba(11, 10, 30, .12)),
-    linear-gradient(0deg, rgba(6, 8, 22, .12), transparent 70%, rgba(7, 7, 22, .20)),
-    url("assets/milky-way.webp");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+.star-field { width: 100%; height: 100%; display: block; }
+.passing-star, .spiral-galaxy {
+  position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity;
+}
+.passing-star {
+  width: 72px; height: 72px; opacity: 0; border-radius: 50%;
+  background: radial-gradient(circle, #fffaf1 0 2%, #ffe7b8 3%, #ffc685bd 6%, #ed9a5036 15%, #ac76491d 30%, transparent 64%);
+}
+.passing-star::before, .passing-star::after {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-12deg);
+  width: 62%; height: 1px; background: linear-gradient(90deg, transparent, #fff4d6, transparent);
+}
+.passing-star::after { transform: translate(-50%, -50%) rotate(78deg); width: 43%; }
+.spiral-galaxy {
+  width: min(44vw, 62vh, 650px); height: auto; opacity: 0; mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse, black 48%, transparent 72%);
 }
 .page-hero, .biography .inspiration { background: transparent; }
 .site-header { background: linear-gradient(#0809119c, transparent); }
@@ -24,7 +28,7 @@ body::before {
 .page-wrap, .biography .content, .contact-layout > div { text-shadow: 0 2px 12px #090713; }
 .story, .sound-card, .phase, .inspiration-card, .form-card,
 .music-grid > article, .video-grid > article {
-  background: linear-gradient(145deg, #151121e6, #0a0b14d9);
+  background: linear-gradient(145deg, #151121ba, #0a0b14b8);
   border-color: #c5b6d63a;
 }
 .music-grid .card-body, .video-grid .card-body { padding-inline: 16px; }
@@ -57,22 +61,49 @@ body::before {
 .biography .phase-num { width: 44px; height: 44px; border-color: #b88d71; color: #edc393; }
 .biography .phase-icon { color: #e47d71; }
 .biography .inspiration { padding-bottom: clamp(28px, 4vw, 52px); }
-.stage-finale { margin: 0; background: #030304; }
-.stage-finale img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 72vh;
-  aspect-ratio: 1536 / 548;
-  object-fit: cover;
-  object-position: 51.5% 58%;
-}
 .site-footer { background: #0d0c14f5; }
 :is(a, button):focus-visible { outline: 2px solid #c89ce0; outline-offset: 4px; }
 @media (max-width: 760px) {
-  body::before { background-position: 58% center; }
   .about-feature .portrait { aspect-ratio: 1.45; }
   .biography .phase { padding: 17px 18px 8px 65px; }
   .biography .phase-top { left: 10px; top: 18px; }
-  .stage-finale img { aspect-ratio: 1.75; }
+}
+.sky-control {
+  position: fixed; z-index: 10; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom));
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid #e4c8ac60; background: #0b0913db; color: #f0e5d7; cursor: pointer;
+}
+.sky-control[hidden] { display: none; }
+.sky-control span { height: 10px; width: 8px; border-inline: 2px solid currentColor; }
+.sky-control[data-still] span { height: 0; width: 0; border: 0; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
+.nav a, .footer-nav a { position: relative; width: fit-content; }
+.nav a::after, .footer-nav a::after {
+  content: ""; position: absolute; bottom: -3px; left: 0; width: 100%; height: 1px;
+  background: #e8b978; transform: scaleX(0); transform-origin: left; transition: transform .18s ease;
+}
+.nav a:focus-visible::after, .footer-nav a:focus-visible::after { transform: scaleX(1); }
+:is(a,button,input,textarea):focus-visible { outline: 2px solid #f1c88c; outline-offset: 4px; }
+button:focus-visible, .social-link:focus-visible { filter: drop-shadow(0 0 6px #c59aee9c); }
+.cover-window { overflow: hidden; }
+.music-grid article, .video-grid article, .featured { cursor: pointer; }
+@media (hover: hover) {
+  .nav a:hover::after, .footer-nav a:hover::after { transform: scaleX(1); }
+  button:hover, .social-link:hover { filter: drop-shadow(0 0 6px #c59aee9c); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .music-grid article, .video-grid article, .featured, .cover-window > .cover,
+  .thumb > img, .thumb > .cover, .featured > img { transition: transform .24s ease; }
+  :is(.music-grid article,.video-grid article,.featured):focus-within { transform: translateY(-3px); }
+  :is(article,.featured):focus-within :is(.cover-window > .cover,.thumb > img,.thumb > .cover),
+  .featured:focus-within > img { transform: scale(1.035); }
+  @media (hover: hover) {
+    :is(.music-grid article,.video-grid article,.featured):hover { transform: translateY(-3px); }
+    article:hover :is(.cover-window > .cover,.thumb > img,.thumb > .cover),
+    .featured:hover > img { transform: scale(1.035); }
+  }
+}
+@media (max-width: 760px) {
+  .spiral-galaxy { width: min(66vw, 46vh); }
+  .nav a { width: 100%; }
+  .nav a::after { width: 3.5rem; bottom: 6px; }
 }

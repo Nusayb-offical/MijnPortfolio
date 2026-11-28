@@ -1,0 +1,78 @@
+/* A single fixed exposure stays visible in the gutters as the content moves. */
+body {
+  background: #090a15;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #090a15;
+  background-image:
+    linear-gradient(90deg, rgba(7, 7, 19, .58), rgba(11, 10, 29, .14) 63%, rgba(11, 10, 30, .12)),
+    linear-gradient(0deg, rgba(6, 8, 22, .12), transparent 70%, rgba(7, 7, 22, .20)),
+    url("assets/milky-way.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.page-hero, .biography .inspiration { background: transparent; }
+.site-header { background: linear-gradient(#0809119c, transparent); }
+.page-hero p, .biography .muted, .about-feature p, .phase p, .phase ul { color: #e4dfe9; }
+.page-wrap, .biography .content, .contact-layout > div { text-shadow: 0 2px 12px #090713; }
+.story, .sound-card, .phase, .inspiration-card, .form-card,
+.music-grid > article, .video-grid > article {
+  background: linear-gradient(145deg, #151121e6, #0a0b14d9);
+  border-color: #c5b6d63a;
+}
+.music-grid .card-body, .video-grid .card-body { padding-inline: 16px; }
+.method { border-color: #c6b8d446; }
+.field input, .field textarea { background: #0b0b17d6; }
+.biography .about-opening { display: grid; align-content: center; }
+.about-feature > div:last-child {
+  position: relative;
+  isolation: isolate;
+}
+.about-feature > div:last-child::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -1rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #090815cd 12%, #0908159c 54%, transparent 76%);
+  pointer-events: none;
+}
+.about-feature .portrait {
+  min-height: 0;
+  aspect-ratio: 4 / 4.3;
+  border: 1px solid #c5b6d63a;
+}
+.about-feature .portrait img { object-position: 46% 37%; filter: none; }
+.biography .kicker { color: #edc393; }
+.biography .accent { color: #edc393; }
+.biography .timeline { align-items: start; }
+.biography .phase { padding: 18px; border-top: 1px solid #b38a6870; }
+.biography .timeline::before { display: none; }
+.biography .phase-num { width: 44px; height: 44px; border-color: #b88d71; color: #edc393; }
+.biography .phase-icon { color: #e47d71; }
+.biography .inspiration { padding-bottom: clamp(28px, 4vw, 52px); }
+.stage-finale { margin: 0; background: #030304; }
+.stage-finale img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  aspect-ratio: 1536 / 548;
+  object-fit: cover;
+  object-position: 51.5% 58%;
+}
+.site-footer { background: #0d0c14f5; }
+:is(a, button):focus-visible { outline: 2px solid #c89ce0; outline-offset: 4px; }
+@media (max-width: 760px) {
+  body::before { background-position: 58% center; }
+  .about-feature .portrait { aspect-ratio: 1.45; }
+  .biography .phase { padding: 17px 18px 8px 65px; }
+  .biography .phase-top { left: 10px; top: 18px; }
+  .stage-finale img { aspect-ratio: 1.75; }
+}

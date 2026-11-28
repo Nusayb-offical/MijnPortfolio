@@ -5,13 +5,12 @@
   const canvas = scene.querySelector('.star-field');
   const context = canvas.getContext('2d');
   const star = scene.querySelector('.passing-star');
-  const galaxy = scene.querySelector('.spiral-galaxy');
   const control = document.querySelector('.sky-control');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const preferenceKey = 'nusayb-interior-motion';
   let paused = false;
   try { paused = localStorage.getItem(preferenceKey) === 'paused'; } catch {}
-  let width, height, range, stars, starAnchor, galaxyApproach, frame = 0, heldProgress = null;
+  let width, height, range, stars, starAnchor, frame = 0, heldProgress = null;
 
   const clamp = n => Math.max(0, Math.min(1, n));
   const mix = (a, b, amount) => a + (b - a) * amount;
@@ -32,8 +31,7 @@
     }));
   }
 
-  // Pick a quiet patch at two points on the route. Between them the camera moves
-  // continuously, and retraces exactly the same path when scrolling backwards.
+  // Keep the passing star visible between the foreground elements.
   function findOpening(blocks, progress, preferredX, preferredY, radius) {
     const offset = progress * range;
     let best = {x: preferredX, y: preferredY}, leastCost = Infinity;
@@ -73,8 +71,6 @@
     });
     const radius = Math.min(width * .13, 116);
     starAnchor = findOpening(blocks, .16, .85, .24, radius * .5);
-    const near = findOpening(blocks, .83, .82, .34, radius);
-    galaxyApproach = {far: findOpening(blocks, .48, near.x, .30, radius * .4), near};
     queuePaint();
   }
 
@@ -101,12 +97,11 @@
   }
   function paint() {
     frame = 0;
-    if (!galaxyApproach) return;
+    if (!starAnchor) return;
     const progress = heldProgress ?? clamp(scrollY / range);
     const still = reduced.matches;
     drawStars(still ? 0 : progress);
 
-    // The nearby star crosses the right edge before the distant spiral resolves.
     const pass = smooth(0, .34, progress);
     const direction = starAnchor.x > .5 ? 1 : -1;
     const starX = progress < .16
@@ -114,12 +109,6 @@
       : mix(starAnchor.x, direction > 0 ? 1.08 : -.08, smooth(.16, .34, progress));
     place(star, still ? starAnchor.x : starX, starAnchor.y + (still ? 0 : .07 - pass * .155),
       still ? 1 : .50 + 2.1 * pass, (1 - smooth(.27, .345, progress)) * (.68 + .32 * pass));
-
-    const approach = smooth(.355, 1, progress);
-    const pos = galaxyApproach;
-    place(galaxy, still ? pos.near.x : mix(pos.far.x, pos.near.x, approach),
-      still ? pos.near.y : mix(pos.far.y, pos.near.y, approach),
-      still ? .73 : .15 + .96 * approach, .96 * smooth(.355, .56, progress));
   }
   function queuePaint() { if (!frame) frame = requestAnimationFrame(paint); }
   function updateControl() {

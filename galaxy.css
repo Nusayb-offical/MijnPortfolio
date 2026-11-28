@@ -6,7 +6,7 @@ main { min-height: 100svh; }
   background: radial-gradient(ellipse at 45% 54%, #271633 0%, #120d1c 34%, #08070c 68%, #040406 100%);
 }
 .star-field { width: 100%; height: 100%; display: block; }
-.passing-star, .spiral-galaxy {
+.passing-star {
   position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity;
 }
 .passing-star {
@@ -18,10 +18,6 @@ main { min-height: 100svh; }
   width: 62%; height: 1px; background: linear-gradient(90deg, transparent, #fff4d6, transparent);
 }
 .passing-star::after { transform: translate(-50%, -50%) rotate(78deg); width: 43%; }
-.spiral-galaxy {
-  width: min(44vw, 62vh, 650px); height: auto; opacity: 0; mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse, black 48%, transparent 72%);
-}
 .page-hero, .biography .inspiration { background: transparent; }
 .site-header { background: linear-gradient(#0809119c, transparent); }
 .page-hero p, .biography .muted, .about-feature p, .phase p, .phase ul { color: #e4dfe9; }
@@ -103,7 +99,6 @@ button:focus-visible, .social-link:focus-visible { filter: drop-shadow(0 0 6px #
   }
 }
 @media (max-width: 760px) {
-  .spiral-galaxy { width: min(66vw, 46vh); }
   .nav a { width: 100%; }
   .nav a::after { width: 3.5rem; bottom: 6px; }
 }

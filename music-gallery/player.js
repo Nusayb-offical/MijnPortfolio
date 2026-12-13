@@ -151,14 +151,16 @@ export function makePlayer() {
     load();
   }
 
+  function pause() {
+    if (!playing) return;
+    if (source) offset = Math.min(duration, Math.max(offset,context.currentTime - began));
+    fadeOut(.07);
+    playing = false; paused = true;
+    update();
+  }
+
   async function toggle() {
-    if (playing) {
-      if (source) offset = Math.min(duration, Math.max(offset,context.currentTime - began));
-      fadeOut(.07);
-      playing = false; paused = true;
-      update();
-      return;
-    }
+    if (playing) return pause();
     try {
       if (!context) {
         context = new (window.AudioContext || window.webkitAudioContext)();
@@ -193,7 +195,7 @@ export function makePlayer() {
     update(); start();
   });
   document.addEventListener('visibilitychange',() => {
-    if (document.hidden && playing) toggle();
+    if (document.hidden) pause();
   });
-  return {select,toggle};
+  return {select,toggle,pause};
 }

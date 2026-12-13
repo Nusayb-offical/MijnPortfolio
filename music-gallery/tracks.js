@@ -3,7 +3,9 @@
 // Set previewStart in seconds (e.g. 62.5), leaving at least 20 seconds of audio.
 // Replace the sample recording and artwork, then set demo to false.
 // For a release, enter its ISO date (YYYY-MM-DD) and the official https track URLs.
-// Empty services stay hidden. The accent controls the light in this part of the room.
+// Paste a song's open.spotify.com or music.apple.com URL into the matching field.
+// Each blank field opens a search for the artist and title on that service.
+// The accent controls the light in this part of the room.
 export const tracks = [
   {
     title: 'Lock the Door', artist: 'Nusayb', releaseDate: null,

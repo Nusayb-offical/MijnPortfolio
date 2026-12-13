@@ -1,5 +1,6 @@
 import { tracks } from './tracks.js';
 import { makePlayer } from './player.js';
+import { destinations } from './services.js';
 import { createLightRoom } from './light.js';
 
 const id = key => document.getElementById(key);
@@ -18,24 +19,20 @@ id('total').textContent = two(count);
 id('steps').parentElement.setAttribute('role','img');
 if (matchMedia('(pointer:coarse)').matches) id('hint').lastElementChild.textContent = 'Swipe to explore';
 
+// Keep the same anchors as people browse records, including keyboard focus.
+for (const [name, icon] of [['spotify','spotify'],['appleMusic','apple']]) {
+  const link = id(name);
+  link.querySelector('.service-icon').innerHTML = window.icons[icon];
+  link.addEventListener('click', player.pause);
+}
 function services(track) {
-  const links = id('services');
-  links.replaceChildren();
-  for (const [url,host,key,name] of [[track.spotify,'open.spotify.com','spotify','Spotify'],[track.appleMusic,'music.apple.com','apple','Apple Music']]) {
-    if (!url) continue;
-    try {
-      const parsed = new URL(url);
-      if (parsed.protocol !== 'https:' || parsed.hostname !== host) continue;
-      const link = document.createElement('a');
-      link.href = parsed.href;
-      link.rel = 'noopener noreferrer';
-      link.target = '_blank';
-      link.innerHTML = window.icons[key];
-      link.append(name);
-      links.append(link);
-    } catch { /* Leave unpublished links out of the player. */ }
+  for (const {key, href, search, label} of destinations(track)) {
+    const link = id(key);
+    link.href = href;
+    link.title = label;
+    link.setAttribute('aria-label', label + ' (opens in a new tab)');
+    link.querySelector('.search-icon').toggleAttribute('hidden', !search);
   }
-  links.hidden = !links.childElementCount;
 }
 
 function show(n, initial = false) {
@@ -69,7 +66,7 @@ function resize() {
   const size = landscape ? Math.min(h*.44,w*.255) :
     Math.max(70,Math.min((top-header-gap*2)/1.31,w*(.50-.258*factor),.405*h));
   const x = landscape ? w*.255 : w*.5;
-  const y = landscape ? .50*h : Math.min(top-gap-.81*size, h*.372);
+  const y = landscape ? (w <= 530 ? .44 : .50)*h : Math.min(top-gap-.81*size, h*.372);
   const spread = landscape ? .6*w : w*(.47-.134*factor);
   layout = {w,h,x,y,spread,size,landscape};
   still.style.setProperty('--floor',(y+size*.39)+'px');

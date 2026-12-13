@@ -1,14 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08080d"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="galaxy.css"><script src="script.js" defer></script>
-<script src="space.js" defer></script><meta name="description" content="Explore music by Nusayb, an Amsterdam singer, songwriter and producer."><title>Music — Nusayb</title></head><body data-page="music"><div class="space-scene" aria-hidden="true">
-  <canvas class="star-field"></canvas>
-  <div class="passing-star"></div>
-</div>
-<div data-site-header></div><main>
-<section class="page-hero"><div class="page-wrap"><div class="kicker">Music</div><h1>Every song has<br>a feeling.</h1><p>“Gek op jou” is the song a crowd at Melkweg sang back to me. Streaming links will appear here when they’re available.</p></div></section>
-<section class="section"><div class="content"><div class="music-grid">
-<article><div class="cover-window"><div class="cover"><div class="cover-title">Gek op<br>jou</div><span class="cover-label">Artwork placeholder</span></div></div><div class="card-body"><h2>Gek op jou</h2><p>Dutch-language song · cover artwork placeholder</p><button class="listen" data-placeholder="Listen Now">Listen Now ↗</button></div></article>
-<article><div class="cover-window"><div class="cover blue"><div class="cover-title">New<br>release</div><span class="cover-label">Temporary artwork</span></div></div><div class="card-body"><h2>New release</h2><p>Song title and artwork coming soon</p><button class="listen" data-placeholder="Listen Now">Listen Now ↗</button></div></article>
-<article><div class="cover-window"><div class="cover amber"><div class="cover-title">In the<br>making</div><span class="cover-label">Temporary artwork</span></div></div><div class="card-body"><h2>In the making</h2><p>Working title · audio coming soon</p><button class="listen" data-placeholder="Listen Now">Listen Now ↗</button></div></article>
-</div></div></section>
-</main><div data-site-footer></div><button class="sky-control" type="button" aria-label="Pause background motion" title="Pause background motion" hidden><span aria-hidden="true"></span></button>
-<div class="toast" role="status" aria-live="polite"></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070e">
+  <meta name="description" content="Step into Nusayb’s record gallery and listen to twenty-second previews.">
+  <title>Music — Nusayb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="galaxy.css">
+  <link rel="stylesheet" href="music-gallery/gallery.css">
+  <link rel="preload" href="music-gallery/door.webp" as="image">
+  <script src="script.js" defer></script>
+  <script src="music-gallery/gallery.js" type="module"></script>
+</head>
+<body data-page="music">
+  <div data-site-header></div>
+  <main id="gallery" aria-label="Music gallery" aria-describedby="hint">
+    <div id="room" aria-hidden="true">
+      <div id="still"></div>
+      <canvas id="scene"></canvas>
+      <canvas id="software" hidden></canvas>
+    </div>
+    <div class="player">
+      <div aria-live="polite" aria-atomic="true">
+        <h1 id="track"></h1>
+        <p class="byline"><span id="artist"></span><span id="release"></span></p>
+      </div>
+      <div class="transport">
+        <button id="prev" aria-label="Previous track" title="Previous track (←)">
+          <svg viewBox="0 0 24 24"><path d="M4.6 4.5a1 1 0 0 1 2 0v15a1 1 0 0 1-2 0zM18 4.7c.8-.5 1.65 0 1.65.92v12.76c0 .92-.85 1.42-1.65.92L8.3 13a1.18 1.18 0 0 1 0-2z"/></svg>
+        </button>
+        <button id="play" aria-label="Play preview" title="Play preview">
+          <svg viewBox="0 0 24 24"><path class="start" d="M6 4.55C6 3.2 7.24 2.5 8.44 3.2l12.1 7.43c1.2.72 1.2 2.02 0 2.74L8.44 20.8C7.24 21.5 6 20.8 6 19.45Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+        </button>
+        <button id="next" aria-label="Next track" title="Next track (→)">
+          <svg viewBox="0 0 24 24"><path d="M4.6 4.5a1 1 0 0 1 2 0v15a1 1 0 0 1-2 0zM18 4.7c.8-.5 1.65 0 1.65.92v12.76c0 .92-.85 1.42-1.65.92L8.3 13a1.18 1.18 0 0 1 0-2z"/></svg>
+        </button>
+      </div>
+      <div class="timeline-row">
+        <span id="elapsed">0:00</span>
+        <div class="wave">
+          <canvas id="peaks" aria-hidden="true"></canvas>
+          <input type="range" min="0" max="20" value="0" step="0.1" id="seek" aria-label="Preview position">
+        </div>
+        <span id="remaining">−0:20</span>
+      </div>
+      <p id="demo">Instrumental demo</p>
+      <div id="services" hidden></div>
+      <div id="error" role="status"></div>
+    </div>
+    <div class="directions">
+      <div class="position"><strong id="index">01</strong><div id="steps"></div><span id="total"></span></div>
+      <span id="hint"><svg viewBox="0 0 18 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="1.5" width="13" height="21" rx="6.5"/><path d="M9 6v4" stroke-linecap="round"/></svg><span>Scroll or drag</span></span>
+    </div>
+    <div class="options">
+      <button id="volume" aria-label="Mute" title="Mute">
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.8 9H2.5v6h3.3l5.2 5z"/><path class="loud" d="M15 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/><path class="quiet" d="m15.5 9 6 6m-6 0 6-6"/></svg>
+      </button>
+      <button id="motion" aria-label="Pause gallery motion" title="Pause gallery motion">
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M8 3a9.85 9.85 0 0 1 11.6 2.8M21.5 9.5A9.85 9.85 0 0 1 17 20.4M13.5 21.75a9.85 9.85 0 0 1-11.2-8M2.5 10.1a9.85 9.85 0 0 1 2.3-4.9"/><path class="moving" d="M10 9v6m4-6v6"/><path class="frozen" d="m10 8 6 4-6 4Z"/></svg>
+      </button>
+    </div>
+    <noscript>Enable JavaScript to explore the music gallery and hear the previews.</noscript>
+  </main>
+  <div data-site-footer></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

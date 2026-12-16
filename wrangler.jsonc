@@ -1,5 +1,5 @@
 {
-  "name": "nusayb-music",
+  "name": "mijnportfolio",
   "compatibility_date": "2026-12-13",
   "build": {
     "command": "node scripts/build.mjs"

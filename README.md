@@ -8,7 +8,7 @@ Koppel in Workers & Pages de GitHub-repository `Nusayb-offical/MijnPortfolio` aa
 
 | Instelling | Waarde |
 | --- | --- |
-| Naam van de Worker | `nusayb-music` |
+| Naam van de Worker | `mijnportfolio` |
 | Productiebranch | `main` |
 | Root directory | Hoofdmap van de repository |
 | Build command | `npm run build` |

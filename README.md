@@ -4,25 +4,29 @@ De vijf pagina’s zijn statische HTML. Het 3D-albumoverzicht gebruikt de meegel
 
 ## Cloudflare Workers
 
-Koppel in Workers & Pages de GitHub-repository `Nusayb-offical/MijnPortfolio` aan een Worker met de volgende instellingen.
+Koppel in Workers & Pages de GitHub-repository `Nusayb-offical/MijnPortfolio` aan je Worker. Voor tijdelijke hosting kun je de `workers.dev`-URL van de Worker gebruiken.
 
 | Instelling | Waarde |
 | --- | --- |
 | Naam van de Worker | `nusayb-music` |
 | Productiebranch | `main` |
 | Root directory | Hoofdmap van de repository |
-| Build command | Leeg laten |
+| Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 
-De configuratie in [wrangler.jsonc](wrangler.jsonc) laat Wrangler zelf `node scripts/build.mjs` uitvoeren. Het script verzamelt alle openbare websitebestanden in `dist/`. De map wordt bij iedere build opnieuw aangemaakt. Bewerk de bronbestanden in de hoofdmap en bewaar media in `assets/` of `music-gallery/`.
+Kies bij een eerdere fout over een ontbrekende `package.json` de nieuwste commit op `main`. Een herstart van de oude commit gebruikt de oude bestanden.
 
-Voor **Cloudflare Pages** kun je dezelfde bronbestanden gebruiken. Kies geen framework, gebruik `node scripts/build.mjs` als buildopdracht en `dist` als uitvoermap.
+De build verzamelt de vijf pagina’s, stijlen, scripts en media in `dist/`. Wrangler publiceert uitsluitend die map. Als je het veld **Build command** leeg laat, voert [Wrangler](wrangler.jsonc) de build zelf uit tijdens het deployen. Bewerk de bronbestanden in de hoofdmap en bewaar media in `assets/` of `music-gallery/`. De map `dist/` wordt bij iedere build opnieuw aangemaakt.
 
-Voor een lokale controle zonder publicatie kun je met Node.js 22 of 24 en npm deze opdracht in de hoofdmap uitvoeren.
+Controleer de build lokaal met Node.js 24 en npm in de hoofdmap. Deze opdrachten publiceren niets.
 
 ```sh
-npx wrangler deploy --dry-run
+npm ci
+npm run build
+npm run check:deploy
 ```
+
+Voor **Cloudflare Pages** kies je geen framework. Gebruik `npm run build` als buildopdracht en `dist` als uitvoermap.
 
 ## De muziek bijwerken
 

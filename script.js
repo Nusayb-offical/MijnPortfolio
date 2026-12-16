@@ -5,14 +5,19 @@ instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5
 apple:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 2.5v13.2c0 2-1.45 3.3-3.4 3.3-1.5 0-2.5-.8-2.5-2 0-1.4 1.25-2.45 3.1-2.75l.9-.15V7.4l-8 1.76v8.4c0 2.13-1.56 3.44-3.6 3.44C4 21 3 20.13 3 18.9c0-1.4 1.29-2.45 3.15-2.76l1.02-.17V5.1L19 2.5z"/></svg>'};
 var socialItems=[['YouTube','youtube'],['Spotify','spotify'],['Instagram','instagram'],['Apple Music','apple']];
 function socialLinks(){return socialItems.map(function(x){return '<a class="social-link" href="#" data-placeholder="'+x[0]+'" aria-label="'+x[0]+' link placeholder" title="Add '+x[0]+' link">'+icons[x[1]]+'</a>'}).join('')}
+function pressKitLink(label){
+ return '<a class="press-kit" href="https://nusayb-presskit.serenemagpie3.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="'+label+' (opens in a new tab)">'+label+'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>';
+}
 function header(){
  var current=document.body.dataset.page||'home',items=[['About Me','about.html','about'],['Music','music.html','music'],['Videos','videos.html','videos'],['Contact','contact.html','contact']];
  var links=items.map(function(x){return '<a href="'+x[1]+'" '+(current===x[2]?'aria-current="page"':'')+'>'+x[0]+'</a>'}).join('');
+ if(current==='home')links+=pressKitLink('Press Kit');
  return '<header class="site-header"><a class="brand" href="index.html" aria-label="Nusayb home">Nusayb<small>Amsterdam · Music</small></a><div class="header-right"><nav class="nav" id="site-nav" aria-label="Main navigation">'+links+'</nav><div class="socials" aria-label="Social links">'+socialLinks()+'</div><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button></div></header>'
 }
 function footer(){
  var items=[['About Me','about.html'],['Music','music.html'],['Videos','videos.html'],['Contact','contact.html']];
  var links=items.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('');
+ links+=pressKitLink('Official Press Kit');
  return '<footer class="site-footer"><div class="footer-inner"><div class="footer-top"><div><div class="kicker">Open to collaboration</div><h2>Work with Nusayb</h2><p>Nusayb is open to working with artists and creators across R&amp;B, EDM, pop and rap.</p><a class="text-link" href="contact.html">Start a conversation <span>↗</span></a></div><div class="footer-links"><nav class="footer-nav" aria-label="Footer navigation">'+links+'</nav><div><div class="kicker">Follow the journey</div><div class="footer-social">'+socialLinks()+'</div></div></div></div><div class="footer-bottom"><p>© '+new Date().getFullYear()+' Nusayb. All rights reserved.</p><p>Singer · songwriter · producer</p></div></div></footer>'
 }
 document.addEventListener('DOMContentLoaded',function(){

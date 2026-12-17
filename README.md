@@ -35,3 +35,9 @@ De 3D-galerij speelt alleen geselecteerde previews. Pas de hoes, titel en status
 Plaats nooit opnames, losse audiofragmenten, toegangstokens of privésleutels in deze repository. De build weigert losse muziekbestanden in de assetmappen. De Worker heeft een vaste lijst van toegestane websiteadressen. Bij een domeinwijziging moet ook de Worker worden aangepast.
 
 De vier nummers hebben nog geen officiële release. Laat de velden voor de releasedatum en streaminglinks leeg tot de nummers zijn uitgebracht. De platformknoppen openen nu een zoekopdracht.
+
+### Controle vóór publicatie
+
+Elke build controleert de vier goedgekeurde fragmentduren (27, 16, 20 en 19 seconden), de statussen, de hoezen en de afspeelknoppen. De controle weigert ook audiobestanden, gangbare audioformaten met een andere extensie, directe audiolinks en herkenbare privésleutels in de webmap. Bij een mislukte controle stopt de build.
+
+De pagina gebruikt Web Audio en versleutelde verzoeken aan de officiële presskit. De regels in `_headers` beperken het insluiten van de speler tot de eigen site. Bij een domeinwijziging moeten zowel de browserinstellingen in `music.html` als de toegestane adressen op de centrale Worker kloppen. Bewaar alle audio buiten Git en controleer bestanden altijd vóór het committen.

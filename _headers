@@ -1,0 +1,11 @@
+# Stop other websites from embedding the music player.
+/music*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/music-gallery/preview.js
+  Cross-Origin-Resource-Policy: same-origin
+  Cache-Control: public, max-age=0, must-revalidate
+/music-gallery/tracks.js
+  Cache-Control: public, max-age=0, must-revalidate

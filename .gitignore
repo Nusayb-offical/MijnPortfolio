@@ -18,3 +18,15 @@
 *.m3u8
 *.pem
 *.key
+/private/
+/masters/
+/recordings/
+/samples/
+/chunks/
+*.m4s
+*.m4b
+*.oga
+*.zip
+*.caf
+*.wma
+*.alac

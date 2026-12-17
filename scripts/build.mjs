@@ -1,6 +1,6 @@
 // The GitHub project keeps its web files at the root. Only public site files
 // belong in Cloudflare's static asset directory.
-import { accessSync, cpSync, mkdirSync, rmSync } from 'node:fs';
+import { accessSync, cpSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
@@ -12,6 +12,12 @@ const files = [
   'assets', 'music-gallery'
 ];
 
+const privateMedia = /\.(mp3|wav|wave|flac|aiff?|m4a|pcm|aac|ogg|opus|m3u8|ts|pem|key|env)$/i;
+for (const dir of ['music-gallery','assets']) {
+  for (const path of readdirSync(join(root,dir), {recursive:true})) {
+    if(privateMedia.test(path)) throw Error('Remove private media before publishing: '+path);
+  }
+}
 for (const name of files) accessSync(join(root, name));
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output);

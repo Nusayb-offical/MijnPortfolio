@@ -1,7 +1,7 @@
-import { tracks } from './tracks.js';
-import { makePlayer } from './player.js';
+import { tracks } from './tracks.js?v=preview1';
+import { makePlayer } from './player.js?v=preview1';
 import { destinations } from './services.js';
-import { createLightRoom } from './light.js';
+import { createLightRoom } from './light.js?v=preview1';
 
 const id = key => document.getElementById(key);
 const room = id('room'), still = id('still'), gallery = id('gallery');
@@ -10,7 +10,7 @@ const player = makePlayer();
 const count = tracks.length;
 const get = n => tracks[((n % count) + count) % count];
 const two = n => String(n).padStart(2,'0');
-const date = new Intl.DateTimeFormat('en-GB',{day:'numeric', month:'short',year:'numeric',timeZone:'UTC'});
+
 let target = 0, position = 0, speed = 0, motion = !reduce.matches;
 let layout, world, frame = 0, last = 0, time = 0, visible = true;
 let drag, wheelDelta = 0, wheelEnd, lastStep = -1000;
@@ -46,11 +46,10 @@ function show(n, initial = false) {
   id('steps').parentElement.setAttribute('aria-label','Track '+number+' of '+count);
   id('track').textContent = item.title;
   id('artist').textContent = item.artist;
-  const issued = Date.parse(item.releaseDate);
-  id('release').textContent = Number.isFinite(issued) ? date.format(issued) : 'Release TBA';
-  id('demo').hidden = !item.demo;
+  id('release').textContent = 'Preview';
+  id('demo').textContent = item.status;
   services(item);
-  player.select(item,motion && world ? .48 : .34);
+  player.select(item);
   if (!motion || !world) { position = target; speed = 0; }
   resize();
 }
@@ -78,7 +77,9 @@ function resize() {
       box.className = 'print'+(i ? ' side' : '');
       box.style.cssText = '--size:'+size+'px;--x:'+(x+i*spread)+'px;--y:'+(y+(i?size*.05:0))+'px';
       const img = document.createElement('img');
-      img.alt=''; img.draggable=false; img.src=get(target+i).cover;
+      const item = get(target+i);
+      img.alt=''; img.draggable=false; img.src=item.cover;
+      img.style.objectPosition='50% '+(100*(item.coverY ?? .5))+'%';
       box.append(img); still.append(box);
     }
   } else world.resize(layout);
@@ -215,7 +216,7 @@ async function boot() {
     const screen = id('scene');
     const gl = screen.getContext('webgl2',{alpha:false, antialias:true, powerPreference:'high-performance'});
     if (!gl) return fallback();
-    const {createRoom} = await import('./room.js');
+    const {createRoom} = await import('./room.js?v=preview1');
     const scene=await createRoom(screen,gl,get,count,requestDraw);
     world?.dispose();
     world=scene;

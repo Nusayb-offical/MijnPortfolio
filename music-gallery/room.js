@@ -1,6 +1,6 @@
 import * as T from './three.js';
 import * as shader from './materials.js';
-import { sleeve } from './sleeve.js';
+import { sleeve } from './sleeve.js?v=preview1';
 
 const side = 2.2, distance = 6.4, recess = 3.55, height = 1.48;
 const rgb = hex => new T.Color(hex).convertLinearToSRGB();
@@ -60,7 +60,7 @@ function booth(parent,index,countVisible) {
     if (item!==current || discMat.uniforms.art.value!==textures.image) {
       current=item;
       discMat.uniforms.art.value=textures.image;
-      sleeveMat.uniforms.art.value=textures.print;
+      sleeveMat.uniforms.art.value=textures.image;
     }
     const half = Math.min(2.42,spacing*.46);
     strips[0].position.x = -half; strips[1].position.x = half;
@@ -139,19 +139,17 @@ export async function createRoom(canvas,context,get,count,refresh) {
   ground.rotation.x=-Math.PI*.5;
   const stars=dust(set);
   const slots=Array.from({length:5},(_,i)=>booth(set,i,index=>count>1 || index===2));
-  const loader=new T.TextureLoader(), cache=new Map();
+  const loader=new T.ImageLoader(), cache=new Map();
   let disposed=false, spacing, geometry, dpr, lastTime=0, slow=0;
   const temp = new T.DataTexture(new Uint8Array([36,19,45,255]),1,1);
   temp.needsUpdate=true;
   const textures = track => {
     if (cache.has(track)) return cache.get(track);
-    const data={track,image:temp,print:temp,color:rgb(track.accent)};
-    data.ready=loader.loadAsync(track.cover).then(texture=>{
-      if(disposed || cache.get(track)!==data) {texture.dispose();return;}
-      data.image=texture;
-      data.print=track.demo ? new T.CanvasTexture(sleeve(texture.image,track)) : texture;
-      data.print.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-      data.print.needsUpdate=true;
+    const data={track,image:temp,color:rgb(track.accent)};
+    data.ready=loader.loadAsync(track.cover).then(image=>{
+      if(disposed || cache.get(track)!==data) return;
+      data.image=new T.CanvasTexture(sleeve(image,track));
+      data.image.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
       refresh?.();
     }).catch(()=>{ /* Keep the rest of the room usable if a cover goes missing. */ });
     cache.set(track,data);
@@ -209,7 +207,6 @@ export async function createRoom(canvas,context,get,count,refresh) {
     }
     for(const [item,data] of cache) if(!loaded.has(item)){
       if(data.image!==temp) data.image.dispose();
-      if(data.print!==temp) data.print.dispose();
       cache.delete(item);
     }
     ground.position.x=camera.position.x;
@@ -229,7 +226,7 @@ export async function createRoom(canvas,context,get,count,refresh) {
   function dispose() {
     disposed=true;
     scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
-    for(const data of cache.values()){data.image.dispose();data.print.dispose();}
+    for(const data of cache.values()) if(data.image!==temp) data.image.dispose();
     temp.dispose();mirror.dispose();renderer.dispose();
   }
   return {resize,draw,dispose};

@@ -4,3 +4,17 @@
 .dev.vars*
 .env*
 .DS_Store
+# Excerpts live in private R2. Never commit audio or signing material.
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[fF][lL][aA][cC]
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[oO][gG][gG]
+*.wave
+*.opus
+*.aif*
+*.pcm
+*.m3u8
+*.pem
+*.key

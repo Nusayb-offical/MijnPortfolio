@@ -1,6 +1,6 @@
 // Software projection for browsers without WebGL2. Use a pinhole camera with
 // the same focal length as the WebGL scene. Cache lights, grooves and artwork.
-import { sleeve } from './sleeve.js';
+import { sleeve } from './sleeve.js?v=preview1';
 
 const tau = Math.PI*2;
 function surface(w,h) {
@@ -94,7 +94,7 @@ export function createLightRoom(canvas,get,count,refresh) {
     const texture={light:lamp(item.accent),disc:disc(item.accent)};
     cache.set(item,texture);
     const img=new Image();
-    img.onload=()=>{texture.cover=sleeve(img,item);texture.label=img;refresh();};
+    img.onload=()=>{texture.cover=sleeve(img,item);refresh();};
     img.src=item.cover;
     return texture;
   };
@@ -183,9 +183,9 @@ export function createLightRoom(canvas,get,count,refresh) {
       pool(c,x,base,r,ry,color,.44);
       pool(c,x,base-ry*.25,r,ry,'#05030a',.96);
       face(c,a.disc,x,cy,s,.205,.968,yaw,eyeX,horizon,2.2/z);
-      if(a.label) {
+      if(a.cover) {
         c.save();c.translate(x+s*.205,cy);c.rotate(-time*.32);
-        c.beginPath();c.arc(0,0,s*.14,0,tau);c.clip();c.drawImage(a.label,-s*.14,-s*.14,.28*s,.28*s);c.restore();
+        c.beginPath();c.arc(0,0,s*.14,0,tau);c.clip();c.drawImage(a.cover,-s*.14,-s*.14,.28*s,.28*s);c.restore();
       }
       face(c,a.cover,x,cy,s,-.185,1,yaw,eyeX,horizon,2.2/z);
     }

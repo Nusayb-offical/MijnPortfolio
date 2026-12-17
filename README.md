@@ -28,15 +28,10 @@ npm run check:deploy
 
 Voor **Cloudflare Pages** kies je geen framework. Gebruik `npm run build` als buildopdracht en `dist` als uitvoermap.
 
-## De muziek bijwerken
+## Muziekpreviews
 
-Open [music-gallery/tracks.js](music-gallery/tracks.js) en pas het blok van het nummer aan. Kopieer een blok om een nieuwe plaat toe te voegen.
+De 3D-galerij speelt alleen geselecteerde previews. Pas de hoes, titel en status aan in `music-gallery/tracks.js`. De speelduur en golfvorm horen bij de goedgekeurde preview. De speler haalt alleen na een klik tijdelijke, ondertekende toegang op bij de Cloudflare Worker van de officiële presskit. Beide websites gebruiken dezelfde beveiligde audiobron. In deze repository is geen opslagbinding of geheime sleutel nodig.
 
-- Plak in `spotify` en `appleMusic` de officiële links van het nummer op `open.spotify.com` en `music.apple.com`. Een leeg veld opent op dat platform een zoekopdracht met artiest en titel. De knoppen werken onafhankelijk van elkaar.
-- Vervang `cover` en `audio` door de juiste bestanden. Paden beginnen bij de hoofdmap van de site.
-- Stel `previewStart` in op de gewenste starttijd in seconden. Er moeten nog minstens twintig seconden geluid volgen. Gebruik een apart fragment als je de volledige opname privé wilt houden. De audiobestanden zelf zijn na openbare publicatie toegankelijk.
-- Zet `demo` op `false` zodra de tijdelijke opname en hoes zijn vervangen. Vul `releaseDate` in als `YYYY-MM-DD` of laat de waarde op `null` staan zolang de datum onbekend is.
+Plaats nooit opnames, losse audiofragmenten, toegangstokens of privésleutels in deze repository. De build weigert losse muziekbestanden in de assetmappen. De Worker heeft een vaste lijst van toegestane websiteadressen. Bij een domeinwijziging moet ook de Worker worden aangepast.
 
-## Voor de openbare lancering
-
-De drie huidige opnames zijn instrumentale voorbeelden met tijdelijke covers. De profielkoppelingen in het menu en de footer en de videolinks zijn nog niet ingevuld. Het contactformulier verstuurt nog geen berichten.
+De vier nummers hebben nog geen officiële release. Laat de velden voor de releasedatum en streaminglinks leeg tot de nummers zijn uitgebracht. De platformknoppen openen nu een zoekopdracht.

@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08070e">
-  <meta name="description" content="Step into Nusayb’s record gallery and listen to twenty-second previews.">
+  <meta name="description" content="Step into Nusayb’s record gallery and hear exclusive previews of his unreleased music.">
   <title>Music — Nusayb</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="galaxy.css">
-  <link rel="stylesheet" href="music-gallery/gallery.css">
-  <link rel="preload" href="music-gallery/door.webp" as="image">
+  <link rel="stylesheet" href="music-gallery/gallery.css?v=preview1">
+  <link rel="preload" href="music-gallery/lets-fly.webp" as="image">
   <script src="script.js" defer></script>
-  <script src="music-gallery/gallery.js" type="module"></script>
+  <script src="music-gallery/gallery.js?v=preview1" type="module"></script>
 </head>
 <body data-page="music">
   <div data-site-header></div>
@@ -26,7 +26,7 @@
     <div class="player">
       <div aria-live="polite" aria-atomic="true">
         <h1 id="track"></h1>
-        <p class="byline"><span id="artist"></span><span id="release"></span><span id="demo">Instrumental demo</span></p>
+        <p class="byline"><span id="artist"></span><span id="release"></span><span id="demo">Demo</span></p>
       </div>
       <div class="transport">
         <button id="prev" aria-label="Previous track" title="Previous track (←)">
@@ -43,9 +43,9 @@
         <span id="elapsed">0:00</span>
         <div class="wave">
           <canvas id="peaks" aria-hidden="true"></canvas>
-          <input type="range" min="0" max="20" value="0" step="0.1" id="seek" aria-label="Preview position">
+          <input type="range" min="0" max="27" value="0" step="0.1" id="seek" aria-label="Preview position">
         </div>
-        <span id="remaining">−0:20</span>
+        <span id="remaining">0:27</span>
       </div>
       <div id="services" role="group" aria-label="Streaming services">
         <a id="spotify" target="_blank" rel="noopener noreferrer">
@@ -64,6 +64,7 @@
       <span id="hint"><svg viewBox="0 0 18 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="1.5" width="13" height="21" rx="6.5"/><path d="M9 6v4" stroke-linecap="round"/></svg><span>Scroll or drag</span></span>
     </div>
     <div class="options">
+      <input type="range" min="0" max="100" step="1" value="100" id="level" aria-label="Preview volume">
       <button id="volume" aria-label="Mute" title="Mute">
         <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.8 9H2.5v6h3.3l5.2 5z"/><path class="loud" d="M15 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/><path class="quiet" d="m15.5 9 6 6m-6 0 6-6"/></svg>
       </button>

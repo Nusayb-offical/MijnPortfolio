@@ -1,6 +1,6 @@
 import { tracks } from './tracks.js?v=preview1';
 import { makePlayer } from './player.js?v=preview1';
-import { destinations } from './services.js';
+import { setupServices } from './services.js?v=platforms1';
 import { createLightRoom } from './light.js?v=preview1';
 
 const id = key => document.getElementById(key);
@@ -19,21 +19,7 @@ id('total').textContent = two(count);
 id('steps').parentElement.setAttribute('role','img');
 if (matchMedia('(pointer:coarse)').matches) id('hint').lastElementChild.textContent = 'Swipe to explore';
 
-// Keep the same anchors as people browse records, including keyboard focus.
-for (const [name, icon] of [['spotify','spotify'],['appleMusic','apple']]) {
-  const link = id(name);
-  link.querySelector('.service-icon').innerHTML = window.icons[icon];
-  link.addEventListener('click', player.pause);
-}
-function services(track) {
-  for (const {key, href, search, label} of destinations(track)) {
-    const link = id(key);
-    link.href = href;
-    link.title = label;
-    link.setAttribute('aria-label', label + ' (opens in a new tab)');
-    link.querySelector('.search-icon').toggleAttribute('hidden', !search);
-  }
-}
+const resetServices = setupServices(id('services'), id('service-status'));
 
 function show(n, initial = false) {
   if (target === n && !initial) return;
@@ -48,7 +34,7 @@ function show(n, initial = false) {
   id('artist').textContent = item.artist;
   id('release').textContent = 'Preview';
   id('demo').textContent = item.status;
-  services(item);
+  resetServices();
   player.select(item);
   if (!motion || !world) { position = target; speed = 0; }
   resize();

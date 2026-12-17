@@ -27,7 +27,16 @@ document.addEventListener('DOMContentLoaded',function(){
  if(toggle)toggle.addEventListener('click',function(){var open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'Open menu':'Close menu');nav.classList.toggle('open',!open)});
  var toast=document.querySelector('.toast'),timer;
  function show(message){if(!toast)return;toast.textContent=message;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3200)}
- document.querySelectorAll('[data-placeholder]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();show(el.dataset.placeholder==='Listen Now' ? 'This track is not available to stream yet.' : 'The official '+el.dataset.placeholder+' link is coming soon.')})});
+ document.querySelectorAll('[data-placeholder]').forEach(function(el){
+   var service=el.dataset.placeholder;
+   var onMusic=document.body.dataset.page==='music' && (service==='Spotify'||service==='Apple Music');
+   if(onMusic){el.title=service;el.setAttribute('aria-label',service)}
+   el.addEventListener('click',function(e){
+     e.preventDefault();
+     if(onMusic)return show('not yet available; coming soon');
+     show(service==='Listen Now' ? 'This track is not available to stream yet.' : 'The official '+service+' link is coming soon.');
+   });
+ });
  document.querySelectorAll('[data-video-placeholder]').forEach(function(el){el.addEventListener('click',function(){show('This video is not available yet.')})});
  var form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',function(e){e.preventDefault();show('Message delivery is unavailable. Your message has not been sent.');var status=document.querySelector('#form-status');if(status)status.textContent='Preview only — messages are not sent yet.'})
 });

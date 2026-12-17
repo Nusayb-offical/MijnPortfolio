@@ -13,7 +13,7 @@ body[data-page="music"] .site-header {
   color: #fffaf6; background: #07060c; user-select: none;
 }
 #gallery [hidden] { display: none; }
-#gallery button {
+#gallery :is(.transport,.options) button {
   display: grid; place-items: center; padding: 0; cursor: pointer; border: 0;
   background: none; width: 46px; height: 46px; border-radius: 50%;
   transition: color .18s, transform .2s, box-shadow .22s;
@@ -32,12 +32,12 @@ body[data-page="music"] .site-header {
               radial-gradient(ellipse at 50% 45%, transparent 52%, #04030b66 103%);
 }
 .player {
-  position: absolute; bottom: var(--bottom); left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: max(29px,var(--bottom)); left: 50%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; text-align: center;
   width: min(94vw, calc(100% - 24px), 630px); pointer-events: none;
   filter: drop-shadow(0 2px 6px #05030ba3);
 }
-.player button, .wave, .player a { pointer-events: auto; }
+.player button, .wave { pointer-events: auto; }
 #track {
   font: italic 400 clamp(2.65rem,min(7.1vh,6vw),5.4rem)/1.07 Georgia,'Times New Roman',serif;
   letter-spacing: -.052em; margin: 0; text-wrap: balance; overflow-wrap: anywhere;
@@ -79,14 +79,14 @@ body[data-page="music"] .site-header {
   flex-wrap: wrap; gap: clamp(8px,1vw,14px); margin-top: clamp(8px,1.25vh,16px);
   width: 100%; container-type: inline-size;
 }
-#services a {
+#services button {
   display: inline-flex; align-items: center; justify-content: center;
   gap: .6em; min-height: 46px; padding: 8px 18px;
   background: linear-gradient(160deg,#282433d9,#14111ecc);
   border: 1px solid #d5c9e24a; border-radius: 999px;
   box-shadow: inset 0 1px #ffffff08; color: #fffaf8;
   font: 600 .9375rem/1.2 var(--body); white-space: nowrap;
-  touch-action: manipulation;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   transition: background-color .18s, border-color .2s, box-shadow .22s;
 }
 #services .service-icon { display: grid; place-items: center; width: 22px; height: 22px; }
@@ -102,23 +102,31 @@ body[data-page="music"] .site-header {
   width: 15px; height: 15px; fill: none; stroke: #c1b6cf;
   stroke-width: 1.8; stroke-linecap: round; margin-left: .13em;
 }
-#services a:focus-visible, #services a:active {
+#services button:focus-visible, #services button:active, #services button[data-active] {
   border-color: var(--brand); box-shadow: 0 0 18px color-mix(in srgb,var(--brand) 18%,transparent);
 }
 @container (max-width: 355px) {
-  #services a { min-height: 44px; padding-inline: 12px; font-size: .875rem; gap: .47em; }
+  #services button { min-height: 44px; padding-inline: 12px; font-size: .875rem; gap: .47em; }
   #services .service-icon { width: 20px; height: 20px; }
 }
 @container (max-width: 295px) {
-  #services a { padding-inline: 8px; gap: .4em; }
+  #services button { padding-inline: 8px; gap: .4em; }
   #services .search-icon { width: 13px; height: 13px; margin: 0; }
 }
 @container (min-width: 235px) and (max-width: 278px) {
   #services .search-icon { display: none; }
 }
 @container (max-width: 234px) {
-  #services a { flex: 0 0 min(100%, 158px); min-width: 0; }
+  #services button { flex: 0 0 min(100%, 158px); min-width: 0; }
 }
+#service-status {
+  position: absolute; top: calc(100% + 4px); margin: 0;
+  color: var(--cream); font: 500 .875rem/1.35 var(--body); text-align: center;
+  white-space: nowrap; pointer-events: none;
+}
+#service-status:not(:empty) { animation: availability .18s ease-out; }
+@keyframes availability { from { opacity: 0; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { #service-status:not(:empty) { animation: none; } }
 .directions, .options { position: absolute; bottom: calc(var(--bottom) + 52px); color: #c9c1d3; }
 .directions { left: var(--gutter); }
 .position, #hint, .options { display: flex; align-items: center; gap: 12px; }
@@ -132,14 +140,14 @@ body[data-page="music"] .site-header {
 #gallery .options button { background: #0c081657; border: 1px solid #e8dfef3b; color: #f6f1fc; }
 .options svg { width: 21px; height: 21px; }
 @media (hover:hover) {
-  #gallery button:hover { color: var(--cream); transform: scale(1.055); }
+  #gallery :is(.transport,.options) button:hover { color: var(--cream); transform: scale(1.055); }
   #gallery #play:hover { box-shadow: 0 0 34px #ffc6865e; }
   #gallery .options button:hover { border-color: #efc187; }
-  #services a:hover {
+  #services button:hover {
     border-color: var(--brand); background-color: #20192d;
     box-shadow: 0 0 20px color-mix(in srgb,var(--brand) 15%,transparent);
   }
-  #services a:hover .search-icon { stroke: white; }
+  #services button:hover .search-icon { stroke: white; }
 }
 @media (pointer:coarse) {
   #hint svg {display:none}
@@ -151,7 +159,7 @@ body[data-page="music"] .site-header {
   }
   body[data-page="music"] .nav { top: calc(100% - 12px); }
   #gallery { --gutter: max(6vw,calc(env(safe-area-inset-left) + 10px),calc(env(safe-area-inset-right) + 10px)); }
-  .player { bottom: calc(var(--bottom) + 60px); }
+  .player { bottom: calc(var(--bottom) + 74px); }
   #track { font-size: clamp(2.4rem,min(6.6vh,11.4vw),4.6rem); }
   .byline { font-size: clamp(.84rem,3.7vw,1rem); }
   .timeline-row { width: min(90vw,460px); gap: 10px; }
@@ -179,7 +187,7 @@ body[data-page="music"] .site-header {
   .transport { margin: 7px 0 0; }
   #gallery #play { width: 48px; height: 48px; }
   .wave { height: 34px; }
-  #services a { min-height: 44px; }
+  #services button { min-height: 44px; }
 }
 @media (orientation:landscape) and (max-height:550px) {
   body[data-page="music"] .site-header {
@@ -189,7 +197,7 @@ body[data-page="music"] .site-header {
   #gallery { min-height: 320px; }
   .player {
     left: 48%; right: max(3vw,calc(env(safe-area-inset-right) + 6px));
-    top: 66px; bottom: var(--bottom); transform: none;
+    top: 66px; bottom: max(28px,var(--bottom)); transform: none;
     width: auto; justify-content: center;
   }
   .timeline-row { width: 100%; }
@@ -219,7 +227,7 @@ body[data-page="music"] .site-header {
 }
 @media (orientation:landscape) and (max-height:359px) and (max-width:530px) {
   #gallery { --bottom: max(7px,env(safe-area-inset-bottom)); }
-  .player { top: 57px; }
+  .player { top: 55px; }
   #track { font-size: 1.55rem; }
   .byline { font-size: .79rem; line-height: 1.2; margin-top: .12em; }
   .transport { margin: 0; gap: 10px; }

@@ -42,6 +42,12 @@ assert(!/<audio\b|\bdownload\s*(?:[=>])|autoplay\b/i.test(html),'Unexpected audi
 for (const ctrl of ['play','prev','next','seek','elapsed','remaining','level','volume']) {
   assert(html.includes('id="'+ctrl+'"'),'Missing '+ctrl);
 }
+for (const id of ['spotify','appleMusic']) {
+  assert(html.includes('<button id="'+id+'" type="button" aria-controls="service-status"'),'Missing availability button for '+id);
+}
+const services=read('music-gallery/services.js');
+assert(services.includes('not yet available; coming soon') && !/https?:|window\.open|location\./.test(services),
+  'Unreleased songs must display availability without redirecting listeners');
 const engine=read('music-gallery/preview.js');
 assert(engine.includes('https://nusayb-presskit.serenemagpie3.chatgpt.site/api/'));
 for (const marker of ["post('listen'","post('part'","cache:'no-store'","'AES-GCM'","'ECDH'",'decodeAudioData']) {

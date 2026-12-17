@@ -34,7 +34,7 @@ De 3D-galerij speelt alleen geselecteerde previews. Pas de hoes, titel en status
 
 Plaats nooit opnames, losse audiofragmenten, toegangstokens of privésleutels in deze repository. De build weigert losse muziekbestanden in de assetmappen. De Worker heeft een vaste lijst van toegestane websiteadressen. Bij een domeinwijziging moet ook de Worker worden aangepast.
 
-De vier nummers hebben nog geen officiële release. Laat de velden voor de releasedatum en streaminglinks leeg tot de nummers zijn uitgebracht. De platformknoppen openen nu een zoekopdracht.
+De vier nummers hebben nog geen officiële release. Laat de velden voor de releasedatum en streaminglinks leeg tot de nummers zijn uitgebracht. De knoppen voor Spotify en Apple Music tonen bij ieder nummer “not yet available; coming soon”. Het fragment blijft spelen.
 
 ### Controle vóór publicatie
 

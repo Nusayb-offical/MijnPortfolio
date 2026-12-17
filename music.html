@@ -11,10 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="galaxy.css">
-  <link rel="stylesheet" href="music-gallery/gallery.css?v=preview1">
+  <link rel="stylesheet" href="music-gallery/gallery.css?v=platforms1">
   <link rel="preload" href="music-gallery/lets-fly.webp" as="image">
-  <script src="script.js" defer></script>
-  <script src="music-gallery/gallery.js?v=preview1" type="module"></script>
+  <script src="script.js?v=platforms1" defer></script>
+  <script src="music-gallery/gallery.js?v=platforms1" type="module"></script>
 </head>
 <body data-page="music">
   <div data-site-header></div>
@@ -49,15 +49,16 @@
         <span id="remaining">0:27</span>
       </div>
       <div id="services" role="group" aria-label="Streaming services">
-        <a id="spotify" target="_blank" rel="noopener noreferrer">
+        <button id="spotify" type="button" aria-controls="service-status">
           <span class="service-icon" aria-hidden="true"></span>Spotify
           <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
-        </a>
-        <a id="appleMusic" target="_blank" rel="noopener noreferrer">
+        </button>
+        <button id="appleMusic" type="button" aria-controls="service-status">
           <span class="service-icon" aria-hidden="true"></span>Apple Music
           <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
-        </a>
+        </button>
       </div>
+      <p id="service-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <div id="error" role="status"></div>
     </div>
     <div class="directions">

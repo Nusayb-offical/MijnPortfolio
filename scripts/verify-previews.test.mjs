@@ -48,3 +48,8 @@ test('Reject the wrong release status',t=>{
   change('music-gallery/tracks.js',s=>s.replace('Coming Soon','Released'));
   assert.match(verify().stderr,/approved preview list/);
 });
+test('Reject outbound streaming searches for unreleased songs',t=>{
+  const {change,verify}=fixture(t);
+  change('music-gallery/services.js',s=>s+"\nwindow.open('https://example.org/search');");
+  assert.match(verify().stderr,/without redirecting/);
+});

@@ -6,7 +6,7 @@ export function setupServices(group, status) {
     button.querySelector('.service-icon').innerHTML = window.icons[logo];
     button.addEventListener('click', () => {
       for (const item of buttons) item.toggleAttribute('data-active', item === button);
-      status.textContent = 'not yet available; coming soon';
+      status.textContent = 'Not yet available; coming soon.';
     });
   }
   return () => {

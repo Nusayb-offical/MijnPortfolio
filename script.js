@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded',function(){
    if(onMusic){el.title=service;el.setAttribute('aria-label',service)}
    el.addEventListener('click',function(e){
      e.preventDefault();
-     if(onMusic)return show('not yet available; coming soon');
+     if(onMusic)return show('Not yet available; coming soon.');
      show(service==='Listen Now' ? 'This track is not available to stream yet.' : 'The official '+service+' link is coming soon.');
    });
  });

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node --test scripts/access.test.mjs && node scripts/build.mjs",
     "deploy": "wrangler deploy",
     "check:deploy": "wrangler deploy --dry-run"
   },

@@ -6,6 +6,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
 /music-gallery/preview.js
   Cross-Origin-Resource-Policy: same-origin
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: private, no-store
 /music-gallery/tracks.js
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: private, no-store

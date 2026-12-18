@@ -16,7 +16,7 @@ Koppel in Workers & Pages de GitHub-repository `Nusayb-offical/MijnPortfolio` aa
 
 Kies bij een eerdere fout over een ontbrekende `package.json` de nieuwste commit op `main`. Een herstart van de oude commit gebruikt de oude bestanden.
 
-De build verzamelt de vijf pagina’s, stijlen, scripts en media in `dist/`. Wrangler publiceert uitsluitend die map. Als je het veld **Build command** leeg laat, voert [Wrangler](wrangler.jsonc) de build zelf uit tijdens het deployen. Bewerk de bronbestanden in de hoofdmap en bewaar media in `assets/` of `music-gallery/`. De map `dist/` wordt bij iedere build opnieuw aangemaakt.
+De build verzamelt de vijf pagina’s, stijlen, scripts en media in `dist/`. Wrangler publiceert die map en de Worker voor de afspeelroutes. Als je het veld **Build command** leeg laat, voert [Wrangler](wrangler.jsonc) de build zelf uit tijdens het deployen. Bewerk de bronbestanden in de hoofdmap en bewaar media in `assets/` of `music-gallery/`. De map `dist/` wordt bij iedere build opnieuw aangemaakt.
 
 Controleer de build lokaal met Node.js 24 en npm in de hoofdmap. Deze opdrachten publiceren niets.
 
@@ -26,11 +26,11 @@ npm run build
 npm run check:deploy
 ```
 
-Voor **Cloudflare Pages** kies je geen framework. Gebruik `npm run build` als buildopdracht en `dist` als uitvoermap.
+Houd Cloudflare Access actief voor alle routes, ook voor de API. Gebruik de bestaande Worker met de ingestelde aanvraaglimieten.
 
 ## Muziekpreviews
 
-De 3D-galerij speelt alleen geselecteerde previews. Pas de hoes, titel en status aan in `music-gallery/tracks.js`. De speelduur en golfvorm horen bij de goedgekeurde preview. De speler haalt alleen na een klik tijdelijke, ondertekende toegang op bij de Cloudflare Worker van de officiële presskit. Beide websites gebruiken dezelfde beveiligde audiobron. In deze repository is geen opslagbinding of geheime sleutel nodig.
+De 3D-galerij speelt alleen geselecteerde previews. Pas de hoes, titel en status aan in `music-gallery/tracks.js`. De speelduur en golfvorm horen bij de goedgekeurde preview. De speler vraagt na een klik via het eigen domein een tijdelijk ticket aan. De centrale dienst controleert voor elk verzoek de digitale handtekening van Cloudflare Access, de geldigheidsduur en de juiste toepassing. De Worker stuurt geen cookies door. Beide websites gebruiken dezelfde beveiligde audiobron. In deze repository is geen opslagbinding of geheime sleutel nodig.
 
 Plaats nooit opnames, losse audiofragmenten, toegangstokens of privésleutels in deze repository. De build weigert losse muziekbestanden in de assetmappen. De Worker heeft een vaste lijst van toegestane websiteadressen. Bij een domeinwijziging moet ook de Worker worden aangepast.
 
@@ -40,4 +40,4 @@ De vier nummers hebben nog geen officiële release. Laat de velden voor de relea
 
 Elke build controleert de vier goedgekeurde fragmentduren (27, 16, 20 en 19 seconden), de statussen, de hoezen en de afspeelknoppen. De controle weigert ook audiobestanden, gangbare audioformaten met een andere extensie, directe audiolinks en herkenbare privésleutels in de webmap. Bij een mislukte controle stopt de build.
 
-De pagina gebruikt Web Audio en versleutelde verzoeken aan de officiële presskit. De regels in `_headers` beperken het insluiten van de speler tot de eigen site. Bij een domeinwijziging moeten zowel de browserinstellingen in `music.html` als de toegestane adressen op de centrale Worker kloppen. Bewaar alle audio buiten Git en controleer bestanden altijd vóór het committen.
+De pagina gebruikt Web Audio en versleutelde fragmenten via de eigen Worker. De regels in `_headers` beperken het insluiten van de speler tot de eigen site. Bij een domeinwijziging moeten zowel de browserinstellingen in `music.html` als de toegestane adressen op de centrale Worker kloppen. Bewaar alle audio buiten Git en controleer bestanden altijd vóór het committen.

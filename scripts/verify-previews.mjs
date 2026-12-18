@@ -49,7 +49,11 @@ const services=read('music-gallery/services.js');
 assert(services.includes('Not yet available; coming soon.') && !/https?:|window\.open|location\./.test(services),
   'Unreleased songs must display availability without redirecting listeners');
 const engine=read('music-gallery/preview.js');
-assert(engine.includes('https://nusayb-presskit.serenemagpie3.chatgpt.site/api/'));
+for (const part of ["const endpoint='/api/'", "credentials:'same-origin'", "mode:'same-origin'", "redirect:'error'"]) {
+  assert(engine.includes(part),'Missing same-origin Access protection: '+part);
+}
+assert(!/credentials:\s*['"](?:omit|include)|https?:\/\//.test(engine));
+assert(html.includes("connect-src 'self'"+'"'));
 for (const marker of ["post('listen'","post('part'","cache:'no-store'","'AES-GCM'","'ECDH'",'decodeAudioData']) {
   assert(engine.includes(marker),'Check secure preview playback before deployment');
 }

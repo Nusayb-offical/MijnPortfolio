@@ -7,6 +7,30 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "main": "src/worker.mjs",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ratelimits": [
+    {
+      "name": "STARTS",
+      "namespace_id": "74863111",
+      "simple": {
+        "limit": 24,
+        "period": 60
+      }
+    },
+    {
+      "name": "PARTS",
+      "namespace_id": "74863112",
+      "simple": {
+        "limit": 180,
+        "period": 60
+      }
+    }
+  ]
 }

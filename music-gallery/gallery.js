@@ -1,5 +1,5 @@
 import { tracks } from './tracks.js?v=preview1';
-import { makePlayer } from './player.js?v=preview1';
+import { makePlayer } from './player.js?v=access1';
 import { setupServices } from './services.js?v=platforms2';
 import { createLightRoom } from './light.js?v=preview1';
 

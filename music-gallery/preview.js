@@ -1,5 +1,6 @@
 // Shared by the two galleries. Keep all keys, grants and decoded buffers in memory.
-const endpoint='https://nusayb-presskit.serenemagpie3.chatgpt.site/api/';
+// Access authenticates each host separately. Cookies stay on this origin.
+const endpoint='/api/';
 const partSeconds=4;
 const p256={name:'ECDH',namedCurve:'P-256'};
 const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
@@ -7,10 +8,14 @@ const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).joi
 async function post(route,body,signal){
   const res=await fetch(endpoint+route,{
     method:'POST',body:JSON.stringify(body),headers:{'Content-Type':'text/plain;charset=UTF-8'},
-    credentials:'omit',cache:'no-store',mode:'cors',redirect:'error',signal,
+    credentials:'same-origin',cache:'no-store',mode:'same-origin',redirect:'error',signal,
     referrerPolicy:'strict-origin-when-cross-origin'
   });
-  if(!res.ok)throw Object.assign(Error('Preview request failed'),{status:res.status});
+  const type=(res.headers.get('Content-Type')||'').split(';')[0].trim();
+  const expected=route==='listen'?'application/json':'application/octet-stream';
+  if(res.status!==200||res.redirected||type!==expected){
+    throw Object.assign(Error('Preview request failed'),{status:res.status});
+  }
   return res;
 }
 async function authorize(track,signal){

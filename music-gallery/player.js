@@ -1,4 +1,4 @@
-import {previewEngine} from './preview.js';
+import {previewEngine} from './preview.js?v=access1';
 const id = name => document.getElementById(name);
 const clock = seconds => '0:' + String(Math.floor(seconds)).padStart(2,'0');
 

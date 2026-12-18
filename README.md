@@ -4,7 +4,7 @@ De vijf pagina’s zijn statische HTML. Het 3D-albumoverzicht gebruikt de meegel
 
 ## Cloudflare Workers
 
-Koppel in Workers & Pages de GitHub-repository `Nusayb-offical/MijnPortfolio` aan je Worker. Voor tijdelijke hosting kun je de `workers.dev`-URL van de Worker gebruiken.
+De bestaande Worker is gekoppeld aan `Nusayb-offical/MijnPortfolio`. Cloudflare beheert de koppeling met [nusayb.com](https://nusayb.com/). Houd ook het bestaande adres `mijnportfolio.nusaybkamil.workers.dev` onder dezelfde Access-toepassing voor het portfolio. De [presskit](https://presskit.nusayb.com/) heeft een eigen toegangsbeleid. De twee domeinen van het portfolio zijn expliciet toegestaan. De speler gebruikt altijd het domein van de geopende pagina.
 
 | Instelling | Waarde |
 | --- | --- |

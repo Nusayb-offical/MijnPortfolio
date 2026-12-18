@@ -1,6 +1,9 @@
 // The central service checks the Access signature and the specific application for this origin.
 export const site = 'https://nusayb-presskit.serenemagpie3.chatgpt.site';
-export const origin = 'https://mijnportfolio.nusaybkamil.workers.dev';
+export const origin = 'https://nusayb.com';
+export const legacyOrigin = 'https://mijnportfolio.nusaybkamil.workers.dev';
+// The two names share one Access application. Do not trust sibling subdomains.
+export const acceptsOrigin = value => value === origin || value === legacyOrigin;
 export const durations = Object.freeze({
   'lets-fly': 27, 'here-for-you': 16, 'lock-the-door': 20, 'stralen-in-de-ruimte': 19
 });

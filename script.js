@@ -6,7 +6,7 @@ apple:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 2.5v13.2c0 2-1.4
 var socialItems=[['YouTube','youtube'],['Spotify','spotify'],['Instagram','instagram'],['Apple Music','apple']];
 function socialLinks(){return socialItems.map(function(x){return '<a class="social-link" href="#" data-placeholder="'+x[0]+'" aria-label="'+x[0]+' link placeholder" title="Add '+x[0]+' link">'+icons[x[1]]+'</a>'}).join('')}
 function pressKitLink(label){
- return '<a class="press-kit" href="https://nusayb-presskit.serenemagpie3.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="'+label+' (opens in a new tab)">'+label+'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>';
+ return '<a class="press-kit" href="https://presskit.nusayb.com/" target="_blank" rel="noopener noreferrer" aria-label="'+label+' (opens in a new tab)">'+label+'<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>';
 }
 function header(){
  var current=document.body.dataset.page||'home',items=[['About Me','about.html','about'],['Music','music.html','music'],['Videos','videos.html','videos'],['Contact','contact.html','contact']];

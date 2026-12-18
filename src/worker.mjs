@@ -1,4 +1,4 @@
-import { site, origin, isPreviewBody, durations } from './policy.mjs';
+import { site, acceptsOrigin, isPreviewBody, durations } from './policy.mjs';
 
 const secureHeaders = {
   'Cache-Control':'private, no-store, max-age=0',
@@ -47,11 +47,11 @@ function accessProof(request) {
 }
 
 async function audio(request,url,env,send) {
-  const {pathname}=url;
+  const {pathname,origin}=url;
   const start=pathname==='/api/listen';
   if (!start && pathname!=='/api/part') return deny(404);
   const h=request.headers, ref=h.get('Referer');
-  if (request.method!=='POST' || url.origin!==origin || h.get('Origin')!==origin ||
+  if (request.method!=='POST' || h.get('Origin')!==origin ||
       url.search || h.has('Range') || (ref && !ref.startsWith(origin+'/')) ||
       (h.get('Sec-Fetch-Site') || 'same-origin')!=='same-origin' ||
       (h.get('Sec-Fetch-Dest') || 'empty')!=='empty' ||
@@ -100,7 +100,7 @@ async function audio(request,url,env,send) {
 export async function handle(request,env,send) {
   try {
     const url=new URL(request.url);
-    if(url.origin!==origin)return deny(403);
+    if(!acceptsOrigin(url.origin))return deny(403);
     if(url.pathname.startsWith('/api/'))return await audio(request,url,env,send);
     if(!['GET','HEAD'].includes(request.method))return deny(405);
     return deny(404);
